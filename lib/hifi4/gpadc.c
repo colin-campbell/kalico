@@ -21,11 +21,11 @@ static struct {
     void *arg;
 } gpadc_handlers[GPADC_MAX_CHANNELS];
 
-/* Track which channels are enabled */
-static uint32_t enabled_channels = 0;
+/* Track which channels are enabled (bitmask, max 4 channels fits in uint8_t) */
+static uint8_t enabled_channels = 0;
 
-/* Current operating mode */
-static gpadc_mode_t current_mode = GPADC_MODE_SINGLE;
+/* Current operating mode (fits in uint8_t: values are 0 or 1) */
+static uint8_t current_mode = GPADC_MODE_SINGLE;
 
 /*============================================================================
  * Private Functions

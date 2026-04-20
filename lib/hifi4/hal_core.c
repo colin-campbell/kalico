@@ -68,8 +68,6 @@ static struct {
     void *arg;
 } intc_table[MAX_INTC_NUM];
 
-/* Global interrupt enable flag */
-static volatile bool global_irq_enabled = false;
 
 /*============================================================================
  * Xtensa-specific Interrupt Primitives
@@ -261,7 +259,6 @@ void irq_global_enable(void)
     uint32_t ps = xtensa_get_ps();
     ps &= ~(PS_INTLEVEL_MASK << PS_INTLEVEL_SHIFT);
     xtensa_set_ps(ps);
-    global_irq_enabled = true;
 }
 
 void irq_global_disable(void)
@@ -270,7 +267,6 @@ void irq_global_disable(void)
     uint32_t ps = xtensa_get_ps();
     ps |= (PS_INTLEVEL_MASK << PS_INTLEVEL_SHIFT);
     xtensa_set_ps(ps);
-    global_irq_enabled = false;
 }
 
 /*============================================================================
@@ -331,8 +327,8 @@ void hal_trigger_soft_interrupt(uint32_t irq_num)
  */
 static void dispatch_intc_interrupts(void)
 {
-    /* Check each pending register */
-    for (int reg = 0; reg < 4; reg++) {
+    /* Check each pending register (3 × 32-bit = 96 lines) */
+    for (int reg = 0; reg < 3; reg++) {
         uint32_t pend_offset = DSP_INTC_PEND0 + reg * 4;
         uint32_t en_offset = DSP_INTC_EN0 + reg * 4;
         

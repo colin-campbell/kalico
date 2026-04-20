@@ -15,7 +15,7 @@ int lprintf(const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
     
-    char temp_buffer[256];
+    char temp_buffer[128];
     char *out = temp_buffer;
     
     while (*fmt) {

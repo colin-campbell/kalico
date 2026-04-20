@@ -512,7 +512,7 @@ typedef enum {
 
 /* Maximum number of external interrupts */
 #define MAX_IRQ_NUM         32      /* Direct DSP core interrupts */
-#define MAX_INTC_NUM        128     /* DSP_INTC peripheral interrupts */
+#define MAX_INTC_NUM        96      /* DSP_INTC peripheral interrupts (3×32-bit hw registers) */
 
 /* Interrupt handler callback type */
 typedef void (*irq_handler_t)(uint32_t irq, void *arg);

@@ -70,7 +70,7 @@ class HomingMove:
     def _calc_endstop_rate(self, mcu_endstop, movepos, speed):
         startpos = self.toolhead.get_position()
         axes_d = [mp - sp for mp, sp in zip(movepos, startpos)]
-        move_d = math.sqrt(sum([d * d for d in axes_d[:3]]))
+        move_d = math.sqrt(sum(d * d for d in axes_d[:3]))
         move_t = move_d / speed
         max_steps = max(
             [
@@ -339,7 +339,7 @@ class Homing:
             startpos = self._fill_coord(forcepos)
             homepos = self._fill_coord(movepos)
             axes_d = [hp - sp for hp, sp in zip(homepos, startpos)]
-            move_d = math.sqrt(sum([d * d for d in axes_d[:3]]))
+            move_d = math.sqrt(sum(d * d for d in axes_d[:3]))
             retract_r = min(1.0, retract_dist / move_d)
             retractpos = [
                 hp - ad * retract_r for hp, ad in zip(homepos, axes_d)
@@ -382,7 +382,7 @@ class Homing:
                     startpos = self._fill_coord(forcepos)
                     homepos = self._fill_coord(movepos)
                     axes_d = [hp - sp for hp, sp in zip(homepos, startpos)]
-                    move_d = math.sqrt(sum([d * d for d in axes_d[:3]]))
+                    move_d = math.sqrt(sum(d * d for d in axes_d[:3]))
                     retract_r = min(1.0, hi.retract_dist / move_d)
                     retractpos = [
                         hp - ad * retract_r for hp, ad in zip(homepos, axes_d)

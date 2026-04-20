@@ -21,7 +21,7 @@ class TestAxis:
         if vib_dir is None:
             self._vib_dir = (1.0, 0.0) if axis == "x" else (0.0, 1.0)
         else:
-            s = math.sqrt(sum([d * d for d in vib_dir]))
+            s = math.sqrt(sum(d * d for d in vib_dir))
             self._vib_dir = [d / s for d in vib_dir]
 
     def matches(self, chip_axis):

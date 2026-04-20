@@ -7,7 +7,7 @@ dirs-y += src/generic
 dirs-y += src/hifi4
 dirs-y += lib/hifi4
 
-CFLAGS += -O0 -mlongcalls -mtext-section-literals -mabi=call0
+CFLAGS += -Os -mlongcalls -mtext-section-literals -mabi=call0
 
 # rtos-hal
 CFLAGS += -I lib/hifi4

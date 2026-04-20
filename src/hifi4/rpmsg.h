@@ -10,7 +10,8 @@
 #include <stdint.h>
 
 // RPMsg protocol constants
-#define RPMSG_NAME_SIZE         32
+#define RPMSG_NAME_SIZE         32      // Wire format — must match Linux's rpmsg_ns_msg
+#define RPMSG_EPT_NAME_SIZE     16      // Internal endpoint name storage
 #define RPMSG_BUF_SIZE          512     // Total buffer size including header
 #define RPMSG_DATA_SIZE         (RPMSG_BUF_SIZE - sizeof(struct rpmsg_hdr))
 
@@ -76,15 +77,15 @@ typedef void (*rpmsg_rx_cb_t)(uint32_t src, const void *data, uint32_t len);
  * RPMsg endpoint.
  */
 struct rpmsg_endpoint {
-    uint32_t addr;              // Local endpoint address
-    uint32_t dst;               // Remote endpoint address (set after binding)
-    char name[RPMSG_NAME_SIZE]; // Endpoint name
-    rpmsg_rx_cb_t cb;           // Receive callback
-    int active;                 // Whether this endpoint is registered
+    uint32_t addr;                  // Local endpoint address
+    uint32_t dst;                   // Remote endpoint address (set after binding)
+    rpmsg_rx_cb_t cb;               // Receive callback
+    uint8_t active;                 // Whether this endpoint is registered
+    char name[RPMSG_EPT_NAME_SIZE]; // Endpoint name (internal storage)
 };
 
 // Maximum number of endpoints the DSP can register
-#define RPMSG_MAX_ENDPOINTS     4
+#define RPMSG_MAX_ENDPOINTS     2
 
 /*
  * Initialize the RPMsg transport.

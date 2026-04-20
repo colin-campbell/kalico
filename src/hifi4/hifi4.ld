@@ -127,13 +127,13 @@ SECTIONS
     /* Heap section - place after BSS */
     .heap (NOLOAD) : ALIGN(8) {
         _heap_start = ABSOLUTE(.);
-        . = . + 0x2000;  /* 8KB heap */
+        . = . + 0x1800;  /* 6KB heap */
         _heap_end = ABSOLUTE(.);
     } > dram1 :NONE
 
     /* Reserve space for stack at end of DDR - MOVED AFTER HEAP */
     .stack (NOLOAD) : ALIGN(16) {
-        . = . + 0x1000;  /* 4 KB stack */
+        . = . + 0x800;  /* 2 KB stack */
         _stack_end = ABSOLUTE(.);
     } > dram1 :NONE
     

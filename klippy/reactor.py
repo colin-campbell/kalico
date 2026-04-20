@@ -20,6 +20,7 @@ _NEVER = 9999999999999999.0
 
 
 class ReactorTimer:
+    __slots__ = ('callback', 'waketime', 'timer_is_running')
     def __init__(self, callback, waketime):
         self.callback = callback
         self.waketime = waketime
@@ -27,6 +28,7 @@ class ReactorTimer:
 
 
 class ReactorCompletion:
+    __slots__ = ('reactor', 'result', 'waiting')
     class sentinel:
         pass
 
@@ -55,6 +57,7 @@ class ReactorCompletion:
 
 
 class ReactorCallback:
+    __slots__ = ('reactor', 'timer', 'callback', 'completion')
     def __init__(self, reactor, callback, waketime):
         self.reactor = reactor
         self.timer = reactor.register_timer(self.invoke, waketime)
@@ -69,6 +72,7 @@ class ReactorCallback:
 
 
 class ReactorFileHandler:
+    __slots__ = ('fd', 'read_callback', 'write_callback')
     def __init__(self, fd, read_callback, write_callback):
         self.fd = fd
         self.read_callback = read_callback
@@ -79,12 +83,14 @@ class ReactorFileHandler:
 
 
 class ReactorGreenlet(greenlet.greenlet):
+    __slots__ = ('timer',)
     def __init__(self, run):
         greenlet.greenlet.__init__(self, run=run)
         self.timer = None
 
 
 class ReactorMutex:
+    __slots__ = ('reactor', 'is_locked', 'next_pending', 'queue', 'lock', 'unlock')
     def __init__(self, reactor, is_locked):
         self.reactor = reactor
         self.is_locked = is_locked

@@ -92,7 +92,7 @@ class AccelQueryHelper:
     def get_samples(self):
         if not self.msgs:
             return self.samples
-        total = sum([len(m["data"]) for m in self.msgs])
+        total = sum(len(m["data"]) for m in self.msgs)
         count = 0
         self.samples = samples = [None] * total
         for msg in self.msgs:
@@ -214,9 +214,9 @@ class AccelCommandHelper:
             num_samples -= take
             samples.extend(values[-take:])
 
-        accel_x = sum([x for (_, x, y, z) in samples]) / len(samples)
-        accel_y = sum([y for (_, x, y, z) in samples]) / len(samples)
-        accel_z = sum([z for (_, x, y, z) in samples]) / len(samples)
+        accel_x = sum(x for (_, x, y, z) in samples) / len(samples)
+        accel_y = sum(y for (_, x, y, z) in samples) / len(samples)
+        accel_z = sum(z for (_, x, y, z) in samples) / len(samples)
 
         return_type = gcmd.get("RETURN", "vector")
         if return_type == "tilt":

@@ -12,8 +12,8 @@
 #include "com.h" // msgbox_enable_tx_irq
 #include "rpmsg.h"
 
-#define RX_BUFFER_SIZE 192
-#define TX_BUFFER_SIZE 192
+#define RX_BUFFER_SIZE 96
+#define TX_BUFFER_SIZE 128
 
 static uint8_t receive_buf[RX_BUFFER_SIZE], receive_pos;
 static uint8_t transmit_buf[TX_BUFFER_SIZE], transmit_pos;

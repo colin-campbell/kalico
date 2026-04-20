@@ -16,7 +16,7 @@
 static struct {
     irq_handler_t handler;
     void *arg;
-} gpio_irq_handlers[7][32]; /* Up to 7 ports, 32 pins each */
+} gpio_irq_handlers[7][24]; /* Up to 7 ports, 24 pins each (max PD22) */
 
 /*============================================================================
  * Private Functions
@@ -157,18 +157,18 @@ void gpio_irq_handler(gpio_port_t port)
     while (pending) {
         /* Find the lowest set bit */
         int pin = __builtin_ctz(pending);
-        
+
         /* Clear the interrupt first */
         REG32(base + GPIO_EINT_STATUS) = BIT(pin);
-        
-        /* Call the handler if registered */
-        if (gpio_irq_handlers[port][pin].handler) {
+
+        /* Call the handler if registered (guard against spurious high pins) */
+        if ((unsigned)pin < 24 && gpio_irq_handlers[port][pin].handler) {
             gpio_irq_handlers[port][pin].handler(
-                (port << 8) | pin, /* Encode port and pin in irq number */
+                (port << 8) | pin,
                 gpio_irq_handlers[port][pin].arg
             );
         }
-        
+
         /* Clear this bit from pending */
         pending &= ~BIT(pin);
     }

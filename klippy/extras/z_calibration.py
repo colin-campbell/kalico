@@ -252,8 +252,8 @@ class ZCalibrationHelper:
             liftpos = [None, None, pos[2] + sample_retract_dist]
             self._move(liftpos, lift_speed)
         # Calculate maximum, minimum and average values
-        max_value = max([p[2] for p in positions])
-        min_value = min([p[2] for p in positions])
+        max_value = max(p[2] for p in positions)
+        min_value = min(p[2] for p in positions)
         range_value = max_value - min_value
         avg_value = self._calc_mean(positions)[2]
         median = self._calc_median(positions)[2]

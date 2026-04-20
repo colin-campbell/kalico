@@ -29,7 +29,7 @@ static struct {
     irq_handler_t rx_handler;
     irq_handler_t tx_handler;
     void *arg;
-} uart_handlers[4];
+} uart_handlers[6];
 
 /*============================================================================
  * Private Functions

@@ -20,6 +20,8 @@ Coord = collections.namedtuple("Coord", ("x", "y", "z", "e"))
 
 
 class GCodeCommand:
+    __slots__ = ('_command', '_commandline', '_params', '_need_ack',
+                 'respond_info', 'respond_raw')
     error = CommandError
 
     def __init__(self, gcode, command, commandline, params, need_ack):

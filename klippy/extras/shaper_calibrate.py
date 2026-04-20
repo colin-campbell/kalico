@@ -244,7 +244,7 @@ class ShaperCalibrate:
         inv_D = 1.0 / sum(A)
         n = len(T)
         # Calculate input shaper shift
-        ts = sum([A[i] * T[i] for i in range(n)]) * inv_D
+        ts = sum(A[i] * T[i] for i in range(n)) * inv_D
 
         # Calculate offset for 90 and 180 degrees turn
         offset_90 = offset_180 = 0.0

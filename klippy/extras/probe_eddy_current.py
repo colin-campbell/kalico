@@ -152,7 +152,7 @@ class EddyCalibration:
             freq_avg = float(sum(freqs)) / count
             positions[pos] = freq_avg
             total_count += count
-            total_variance += sum([(f - freq_avg) ** 2 for f in freqs])
+            total_variance += sum((f - freq_avg) ** 2 for f in freqs)
         return positions, math.sqrt(total_variance / total_count), total_count
 
     def post_manual_probe(self, kin_pos):

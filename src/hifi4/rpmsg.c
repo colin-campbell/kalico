@@ -51,12 +51,12 @@ static uint16_t tx_last_avail_idx;
 static struct rpmsg_endpoint endpoints[RPMSG_MAX_ENDPOINTS];
 
 // Whether transport is initialized
-static int rpmsg_ready;
+static uint8_t rpmsg_ready;
 
 // Whether we have endpoints waiting to be announced to Linux.
 // The NS announcement is deferred because at boot, the DSP runs
 // before Linux has populated the TX vring with available buffers.
-static int pending_announcements;
+static uint8_t pending_announcements;
 
 // ---------------------------------------------------------------------------
 // Memory barrier helpers
@@ -138,7 +138,7 @@ static int rpmsg_ns_announce(struct rpmsg_endpoint *ept, uint32_t flags)
     struct rpmsg_ns_msg ns_msg;
 
     memset(&ns_msg, 0, sizeof(ns_msg));
-    memcpy(ns_msg.name, ept->name, RPMSG_NAME_SIZE);
+    memcpy(ns_msg.name, ept->name, RPMSG_EPT_NAME_SIZE);
     ns_msg.addr = ept->addr;
     ns_msg.flags = flags;
 
@@ -191,7 +191,7 @@ struct rpmsg_endpoint *rpmsg_create_ept(const char *name, uint32_t addr,
     ept->dst = RPMSG_ADDR_ANY;
     ept->cb = cb;
     ept->active = 1;
-    memcpy(ept->name, name, RPMSG_NAME_SIZE);
+    memcpy(ept->name, name, RPMSG_EPT_NAME_SIZE);
 
     lprintf("rpmsg: created endpoint \"%s\" addr=%lu\n",
             name, (unsigned long)addr);

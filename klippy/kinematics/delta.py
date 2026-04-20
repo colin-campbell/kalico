@@ -100,7 +100,7 @@ class DeltaKinematics:
         # Find the point where an XY move could result in excessive
         # tower movement
         half_min_step_dist = (
-            min([r.get_steppers()[0].get_step_dist() for r in self.rails]) * 0.5
+            min(r.get_steppers()[0].get_step_dist() for r in self.rails) * 0.5
         )
         min_arm_length = min(arm_lengths)
 

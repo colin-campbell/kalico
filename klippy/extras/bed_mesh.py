@@ -1192,7 +1192,7 @@ class MoveSplitter:
         self.traverse_complete = False
         self.distance_checked = 0.0
         axes_d = [self.next_pos[i] - self.prev_pos[i] for i in range(4)]
-        self.total_move_length = math.sqrt(sum([d * d for d in axes_d[:3]]))
+        self.total_move_length = math.sqrt(sum(d * d for d in axes_d[:3]))
         self.axis_move = [not isclose(d, 0.0, abs_tol=1e-10) for d in axes_d]
 
     def _calc_z_offset(self, pos):
@@ -1385,16 +1385,16 @@ class ZMesh:
 
     def get_z_range(self):
         if self.mesh_matrix is not None:
-            mesh_min = min([min(x) for x in self.mesh_matrix])
-            mesh_max = max([max(x) for x in self.mesh_matrix])
+            mesh_min = min(min(x) for x in self.mesh_matrix)
+            mesh_max = max(max(x) for x in self.mesh_matrix)
             return mesh_min, mesh_max
         else:
             return 0.0, 0.0
 
     def get_z_average(self):
         if self.mesh_matrix is not None:
-            avg_z = sum([sum(x) for x in self.mesh_matrix]) / sum(
-                [len(x) for x in self.mesh_matrix]
+            avg_z = sum(sum(x) for x in self.mesh_matrix) / sum(
+                len(x) for x in self.mesh_matrix
             )
             # Round average to the nearest 100th.  This
             # should produce an offset that is divisible by common

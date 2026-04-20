@@ -252,7 +252,7 @@ class AngleCalibration:
             angle_avg = float(sum(data)) / count
             angles[step] = angle_avg
             total_count += count
-            total_variance += sum([(d - angle_avg) ** 2 for d in data])
+            total_variance += sum((d - angle_avg) ** 2 for d in data)
         return angles, math.sqrt(total_variance / total_count), total_count
 
     cmd_ANGLE_CALIBRATE_help = "Calibrate angle sensor to stepper motor"

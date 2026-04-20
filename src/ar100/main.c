@@ -23,8 +23,8 @@ DECL_CONSTANT_STR("MCU", "ar100");
 #define RESET_VECTOR 0x0100
 
 static struct task_wake console_wake;
-static uint8_t receive_buf[192];
-static int receive_pos;
+static uint8_t receive_buf[96];
+static uint8_t receive_pos;
 static char dynmem_pool[8 * 1024];
 
 void *
@@ -91,6 +91,8 @@ console_task(void)
 
     int ret = 0;
     for(int i=0; i<r_uart_fifo_rcv(); i++) {
+        if (receive_pos + ret >= (int)sizeof(receive_buf))
+            break;
         receive_buf[receive_pos + ret++] = r_uart_getc();
     }
     if(!ret)
